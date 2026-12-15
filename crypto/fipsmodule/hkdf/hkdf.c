@@ -123,7 +123,7 @@ int HKDF_expand(uint8_t *out_key, size_t out_len, const EVP_MD *digest,
   }
 
   size_t done = 0;
-  uint32_t written = 0;
+  unsigned int written = 0;
 
   for (size_t i = 0; i < n; i++) {
     // n is verified above to be <= 255. Hence 8-bit type is sufficient.

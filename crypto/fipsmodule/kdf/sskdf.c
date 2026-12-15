@@ -81,7 +81,7 @@ static int sskdf_variant_digest_compute(
     return 0;
   }
 
-  uint32_t written;
+  unsigned int written;
 
   // NIST.SP.800-56Cr2: Step 6.2 hash(counter || secret || info)
   if (!EVP_MD_CTX_reset(variant_ctx->md_ctx) ||
@@ -178,7 +178,7 @@ static int sskdf_variant_hmac_compute(sskdf_variant_ctx *ctx, uint8_t *out,
     return 0;
   }
 
-  uint32_t written;
+  unsigned int written;
 
   // NIST.SP.800-56Cr2: Step 6.2 HMAC-hash(salt, counter || secret || info)
   // Note: |variant_ctx->hmac_ctx| is already initalized with the salt during

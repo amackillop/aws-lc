@@ -57,7 +57,7 @@ int KBKDF_ctr_hmac(uint8_t *out_key, size_t out_len, const EVP_MD *digest,
   uint8_t out_key_i[EVP_MAX_MD_SIZE];
   uint8_t counter[KBKDF_COUNTER_SIZE];
   size_t done = 0;
-  uint32_t written = 0;
+  unsigned int written = 0;
 
   for (uint32_t i = 0; i < n; i++) {
     // Increment the counter

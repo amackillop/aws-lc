@@ -423,7 +423,7 @@ static int cipher_chacha20_poly1305_init_key(CIPHER_CHACHA_POLY_CTX *ctx,
 
 static int cipher_chacha20_poly1305_init(EVP_CIPHER_CTX *ctx,
                                          const uint8_t *key,
-                                         const uint8_t *iv, int32_t enc) {
+                                         const uint8_t *iv, int enc) {
   CIPHER_CHACHA_POLY_CTX *cipher_ctx = CCP_CTX(ctx);
   cipher_ctx->len.aad = 0;
   cipher_ctx->len.text = 0;
@@ -708,8 +708,8 @@ static void cipher_chacha20_poly1305_cleanup(EVP_CIPHER_CTX *ctx) {
   }
 }
 
-static int32_t cipher_chacha20_poly1305_ctrl(EVP_CIPHER_CTX *ctx, int32_t type,
-     int32_t arg, void *ptr) {
+static int cipher_chacha20_poly1305_ctrl(EVP_CIPHER_CTX *ctx, int type,
+                                         int arg, void *ptr) {
   CIPHER_CHACHA_POLY_CTX *cipher_ctx = CCP_CTX(ctx);
   switch (type) {
     case EVP_CTRL_INIT:
