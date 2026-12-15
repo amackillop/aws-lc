@@ -184,6 +184,14 @@
 #define OPENSSL_NO_THREADS_CORRUPT_MEMORY_AND_LEAK_SECRETS_IF_THREADED
 #endif
 
+// ESP_PLATFORM is defined by ESP-IDF's build system for every target it
+// builds for.
+//
+// https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html
+#if defined(ESP_PLATFORM)
+#define OPENSSL_ESP_IDF
+#endif
+
 #if defined(__ANDROID_API__)
 #define OPENSSL_ANDROID
 #endif
